@@ -90,28 +90,33 @@ async function main(): Promise<void> {
     await tx.wait(networkConfig.deployment.confirmations);
   }
 
-  const method = router.addLiquidity;
   const args = [tok1Address, tok2Address, amountA, amountB, minA, minB, account, deadline] as const;
   const calldata = router.interface.encodeFunctionData("addLiquidity", [...args]);
   console.log("Calldata:", calldata);
   const lpBefore = await pair.balanceOf(account);
 
   try {
-    await method.staticCall(...args);
-    info("staticCall succeeded");
-    const gasEstimate = await method.estimateGas(...args);
-    console.log("Gas estimate:", gasEstimate.toString());
-    const transaction = await method(...args);
+    const transaction = await signer.sendTransaction({
+      to: routerAddress,
+      data: calldata,
+      value: 0n,
+      gasLimit: 5000000n
+    });
     console.log("Transaction hash:", transaction.hash);
     const receipt = await transaction.wait(networkConfig.deployment.confirmations);
     if (!receipt) throw new Error("No transaction receipt");
+    console.log("Receipt:", receipt);
+    console.log("Status:", receipt.status);
     console.log("Gas used:", receipt.gasUsed.toString());
     const lpAfter = await pair.balanceOf(account);
     const [reserve0, reserve1] = await pair.getReserves();
-    console.log("LP tokens received:", (lpAfter - lpBefore).toString());
+    console.log("LP received:", (lpAfter - lpBefore).toString());
     console.log("Reserves:", reserve0.toString(), reserve1.toString());
-    success("addLiquidity() succeeded");
+    success("addLiquidity() raw transaction succeeded");
   } catch (cause) {
+    const failure = cause as any;
+    console.error("Receipt:", failure?.receipt ?? "unavailable");
+    console.error("Revert data:", failure?.data ?? failure?.error?.data ?? "unavailable");
     reportFailure(router, "addLiquidity", calldata, cause);
     throw cause;
   }
@@ -121,4 +126,6 @@ main().catch((cause) => {
   error(cause instanceof Error ? cause.message : String(cause));
   process.exitCode = 1;
 });
+
+
 

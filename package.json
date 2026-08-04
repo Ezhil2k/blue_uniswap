@@ -9,7 +9,8 @@
                     "test":  "hardhat test",
                     "node":  "hardhat node",
                     "deploy":  "hardhat run scripts/deploy.ts --network custom",
-                    "verify":  "hardhat verify --network custom"
+                    "verify":  "hardhat verify --network custom",
+                    "dex":  "hardhat run scripts/cli.ts --"
                 },
     "devDependencies":  {
                             "@nomicfoundation/hardhat-toolbox":  "^6.1.0",
@@ -24,6 +25,7 @@
                          "ethers":  "latest"
                      }
 }
+
 
 
 

@@ -66,10 +66,11 @@ export class DeploymentStore {
   private write(deployments: DeploymentMap): void {
     mkdirSync(dirname(this.filePath), { recursive: true });
     const temporaryPath = `${this.filePath}.tmp`;
-    writeFileSync(temporaryPath, `${JSON.stringify(deployments, null, 2)}\n`, "utf8");
+    writeFileSync(temporaryPath, `${JSON.stringify(deployments, (_key, value) => typeof value === "bigint" ? value.toString() : value, 2)}\n`, "utf8");
     renameSync(temporaryPath, this.filePath);
   }
 }
 
 export const deploymentStore = new DeploymentStore();
+
 

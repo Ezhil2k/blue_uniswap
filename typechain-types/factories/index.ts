@@ -2,4 +2,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export * as uniswap from "./@uniswap";
+export * as contracts from "./contracts";
 export * as vendor from "./vendor";

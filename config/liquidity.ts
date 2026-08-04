@@ -30,8 +30,10 @@ function pool(prefix: string, tokenAmountA: string, tokenAmountB: string, native
 
 export const liquidityConfig = {
   deadlineSeconds: Number(process.env.LIQUIDITY_DEADLINE_SECONDS ?? "1200"),
-  TOK1_WBT: pool("LIQUIDITY_TOK1_WBT", "0", "0", true),
-  TOK2_WBT: pool("LIQUIDITY_TOK2_WBT", "0", "0", true),
-  TOK1_TOK2: pool("LIQUIDITY_TOK1_TOK2", "0", "0")
+  TOK1_WBT: pool("LIQUIDITY_TOK1_WBT", "1000", "20", true),
+  TOK2_WBT: pool("LIQUIDITY_TOK2_WBT", "1000", "20", true),
+  TOK1_TOK2: pool("LIQUIDITY_TOK1_TOK2", "1000", "1000")
 } as const;
+
+console.log("Resolved liquidity configuration:", JSON.stringify(liquidityConfig, null, 2));
 

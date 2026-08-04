@@ -3,11 +3,19 @@
 /* eslint-disable */
 import type * as uniswap from "./@uniswap";
 export type { uniswap };
+import type * as contracts from "./contracts";
+export type { contracts };
 import type * as vendor from "./vendor";
 export type { vendor };
 export * as factories from "./factories";
 export type { FixedPoint } from "./@uniswap/lib/contracts/libraries/FixedPoint";
 export { FixedPoint__factory } from "./factories/@uniswap/lib/contracts/libraries/FixedPoint__factory";
+export type { TOK1 } from "./contracts/TOK1";
+export { TOK1__factory } from "./factories/contracts/TOK1__factory";
+export type { TOK2 } from "./contracts/TOK2";
+export { TOK2__factory } from "./factories/contracts/TOK2__factory";
+export type { WBT } from "./contracts/WBT";
+export { WBT__factory } from "./factories/contracts/WBT__factory";
 export type { IERC20 } from "./vendor/v2-core/contracts/interfaces/IERC20";
 export { IERC20__factory } from "./factories/vendor/v2-core/contracts/interfaces/IERC20__factory";
 export type { IUniswapV2Callee } from "./vendor/v2-core/contracts/interfaces/IUniswapV2Callee";

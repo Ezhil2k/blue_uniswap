@@ -1,0 +1,58 @@
+{
+  "TOK1": {
+    "address": "0x525dbb079dba95e7B6B76767a76aDa57f4B46187",
+    "txHash": "0x99ecff489cff7b3cfc8f0aa31b8a057f43a569fabdaab6fdd1871951698b6cd0",
+    "blockNumber": 241660,
+    "deployedAt": "2026-08-04T10:36:03.003Z",
+    "constructorArgs": [
+      "1000000"
+    ]
+  },
+  "TOK2": {
+    "address": "0x31C8038BcdFED79Ed46110b080E911Db86278bc3",
+    "txHash": "0x6f387cb4f76f7bd75f629747155d3b18d1eb07cbdf185c153a84ffe775041475",
+    "blockNumber": 241661,
+    "deployedAt": "2026-08-04T10:36:14.325Z",
+    "constructorArgs": [
+      "1000000"
+    ]
+  },
+  "WBT": {
+    "address": "0x5A899CD127A598C4AEf18F0e1117a8a0F5ccE6E6",
+    "txHash": "0x46ba14970ff99d58698f120714a8b73efe6b207780bc7f52dad6daa8aa5953ac",
+    "blockNumber": 241662,
+    "deployedAt": "2026-08-04T10:36:27.499Z",
+    "constructorArgs": []
+  },
+  "Factory": {
+    "address": "0xeD2304562b81AB5728149dB8718E4Eb5159B58d5",
+    "txHash": "0xd9829df64ba1e1cad7d6c72519ab282481dce9284d5aa5c80121d86c9d23d24b",
+    "blockNumber": 241663,
+    "deployedAt": "2026-08-04T10:36:38.975Z",
+    "constructorArgs": [
+      "0x45550a964135B427a35D32799c37D630f8386701"
+    ]
+  },
+  "Router": {
+    "address": "0x5Ae20c0bB5538eF334B77Df4Ac82bF9b3ac0F357",
+    "txHash": "0xa43d96c3aedc31fd0f6480bed19024c0152c226cdb7ba0608d14195a70bba51a",
+    "blockNumber": 241664,
+    "deployedAt": "2026-08-04T10:36:50.064Z",
+    "constructorArgs": [
+      "0xeD2304562b81AB5728149dB8718E4Eb5159B58d5",
+      "0x5A899CD127A598C4AEf18F0e1117a8a0F5ccE6E6"
+    ]
+  },
+  "Pair_TOK1_WBT": {
+    "address": "0x74268ad75F8243a8D3c8124F6151f1D82B8d32c6",
+    "deployedAt": "2026-08-04T10:40:03.033Z"
+  },
+  "Pair_TOK2_WBT": {
+    "address": "0x17BBAe9eBc0767c082685b24804b12bDe7da6817",
+    "deployedAt": "2026-08-04T10:40:14.412Z"
+  },
+  "Pair_TOK1_TOK2": {
+    "address": "0xfe40E6D2A4A240e76df7bB7B1CdcDe963238c196",
+    "deployedAt": "2026-08-04T10:40:27.646Z"
+  }
+}

@@ -28,6 +28,30 @@ interface DeploymentSet {
 
 type DeploymentMode = "reuse" | "redeploy";
 
+const REQUIRED_ARTIFACTS = [
+  "TOK1",
+  "TOK2",
+  "WBT",
+  "UniswapV2Factory",
+  "UniswapV2Router02"
+] as const;
+
+async function validateArtifacts(): Promise<void> {
+  const missing: string[] = [];
+  for (const name of REQUIRED_ARTIFACTS) {
+    try {
+      await ethers.getContractFactory(name);
+    } catch {
+      missing.push(name);
+    }
+  }
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing Hardhat artifacts: ${missing.join(", ")}. Run npx hardhat compile and verify that contracts/ and vendor/ are included in Hardhat source discovery.`
+    );
+  }
+}
+
 function deploymentMode(): DeploymentMode {
   const mode = process.env.DEPLOYMENT_MODE ?? "reuse";
   if (mode !== "reuse" && mode !== "redeploy") {
@@ -98,6 +122,7 @@ async function validateDeploymentSet(
 }
 
 async function main(): Promise<void> {
+  await validateArtifacts();
   validateNetwork(networkConfig);
   const mode = deploymentMode();
   const [deployer] = await ethers.getSigners();
@@ -170,4 +195,6 @@ main().catch((cause: unknown) => {
   error(cause instanceof Error ? cause.message : String(cause));
   process.exitCode = 1;
 });
+
+
 

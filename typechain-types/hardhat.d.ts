@@ -18,6 +18,18 @@ declare module "hardhat/types/runtime" {
       signerOrOptions?: ethers.Signer | FactoryOptions
     ): Promise<Contracts.FixedPoint__factory>;
     getContractFactory(
+      name: "TOK1",
+      signerOrOptions?: ethers.Signer | FactoryOptions
+    ): Promise<Contracts.TOK1__factory>;
+    getContractFactory(
+      name: "TOK2",
+      signerOrOptions?: ethers.Signer | FactoryOptions
+    ): Promise<Contracts.TOK2__factory>;
+    getContractFactory(
+      name: "WBT",
+      signerOrOptions?: ethers.Signer | FactoryOptions
+    ): Promise<Contracts.WBT__factory>;
+    getContractFactory(
       name: "IERC20",
       signerOrOptions?: ethers.Signer | FactoryOptions
     ): Promise<Contracts.IERC20__factory>;
@@ -136,6 +148,21 @@ declare module "hardhat/types/runtime" {
       signer?: ethers.Signer
     ): Promise<Contracts.FixedPoint>;
     getContractAt(
+      name: "TOK1",
+      address: string | ethers.Addressable,
+      signer?: ethers.Signer
+    ): Promise<Contracts.TOK1>;
+    getContractAt(
+      name: "TOK2",
+      address: string | ethers.Addressable,
+      signer?: ethers.Signer
+    ): Promise<Contracts.TOK2>;
+    getContractAt(
+      name: "WBT",
+      address: string | ethers.Addressable,
+      signer?: ethers.Signer
+    ): Promise<Contracts.WBT>;
+    getContractAt(
       name: "IERC20",
       address: string | ethers.Addressable,
       signer?: ethers.Signer
@@ -280,6 +307,18 @@ declare module "hardhat/types/runtime" {
       name: "FixedPoint",
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.FixedPoint>;
+    deployContract(
+      name: "TOK1",
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.TOK1>;
+    deployContract(
+      name: "TOK2",
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.TOK2>;
+    deployContract(
+      name: "WBT",
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.WBT>;
     deployContract(
       name: "IERC20",
       signerOrOptions?: ethers.Signer | DeployContractOptions
@@ -398,6 +437,21 @@ declare module "hardhat/types/runtime" {
       args: any[],
       signerOrOptions?: ethers.Signer | DeployContractOptions
     ): Promise<Contracts.FixedPoint>;
+    deployContract(
+      name: "TOK1",
+      args: any[],
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.TOK1>;
+    deployContract(
+      name: "TOK2",
+      args: any[],
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.TOK2>;
+    deployContract(
+      name: "WBT",
+      args: any[],
+      signerOrOptions?: ethers.Signer | DeployContractOptions
+    ): Promise<Contracts.WBT>;
     deployContract(
       name: "IERC20",
       args: any[],

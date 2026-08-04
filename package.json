@@ -21,10 +21,12 @@
                             "typescript":  "5.7.3"
                         },
     "dependencies":  {
+                         "@openzeppelin/contracts":  "3.4.2",
                          "@uniswap/lib":  "4.0.1-alpha",
                          "ethers":  "latest"
                      }
 }
+
 
 
 

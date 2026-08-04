@@ -23,7 +23,7 @@ contract WBT {
     }
 
     function withdraw(uint wad) public {
-        require(balanceOf[msg.sender] >= wad, "WETH: insufficient balance");
+        require(balanceOf[msg.sender] >= wad);
         balanceOf[msg.sender] -= wad;
         msg.sender.transfer(wad);
         emit Withdrawal(msg.sender, wad);
@@ -44,10 +44,10 @@ contract WBT {
     }
 
     function transferFrom(address src, address dst, uint wad) public returns (bool) {
-        require(balanceOf[src] >= wad, "WETH: insufficient balance");
+        require(balanceOf[src] >= wad);
 
         if (src != msg.sender && allowance[src][msg.sender] != uint(-1)) {
-            require(allowance[src][msg.sender] >= wad, "WETH: insufficient allowance");
+            require(allowance[src][msg.sender] >= wad);
             allowance[src][msg.sender] -= wad;
         }
 

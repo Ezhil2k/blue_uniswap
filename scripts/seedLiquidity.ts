@@ -120,6 +120,36 @@ function saveLiquidity(name: string, snapshot: LiquiditySnapshot): void {
   else deploymentStore.save(name, snapshot);
 }
 
+function reportEthersFailure(
+  label: string,
+  contract: any,
+  functionName: string,
+  calldata: string,
+  value: bigint,
+  cause: unknown
+): void {
+  const failure = cause as any;
+  const nested = failure?.error ?? failure?.info?.error ?? failure?.cause;
+  const data = failure?.data ?? nested?.data ?? failure?.error?.data ?? failure?.info?.error?.data;
+  let decoded = "No revert data";
+  if (data && data !== "0x") {
+    try {
+      const parsed = contract.interface.parseError(data);
+      decoded = parsed ? parsed.name + "(" + parsed.args.map((item: unknown) => String(item)).join(", ") + ")" : data;
+    } catch {
+      decoded = String(data);
+    }
+  }
+  console.error("Liquidity call failed");
+  console.error("  contract:", contract.target ?? "unknown");
+  console.error("  function:", functionName);
+  console.error("  calldata:", calldata);
+  console.error("  transaction value:", value.toString());
+  console.error("  revert reason:", failure?.reason ?? failure?.shortMessage ?? failure?.message ?? "unknown");
+  console.error("  decoded error:", decoded);
+  console.error("  nested error:", nested?.message ?? nested?.reason ?? String(nested ?? "none"));
+  console.error("  stack trace:", failure?.stack ?? "unavailable");
+}
 async function seedNativePool(
   key: "TOK1_WBT" | "TOK2_WBT",
   tokenName: "TOK1" | "TOK2",
@@ -154,17 +184,19 @@ async function seedNativePool(
   }
 
   const deadline = BigInt(Math.floor(Date.now() / 1000) + liquidityConfig.deadlineSeconds);
-  info(`${key}: calling Router.addLiquidityETH()`);
-  const transaction = await router.addLiquidityETH(
-    tokenAddress,
-    amountToken,
-    minToken,
-    minNative,
-    account,
-    deadline,
-    { value: amountNative }
-  );
-  info(`${key} tx: ${transaction.hash}`);
+  info(key + ": calling Router.addLiquidityETH()");
+  const nativeMethod = (router as any).addLiquidityETH;
+  const nativeCalldata = router.interface.encodeFunctionData("addLiquidityETH", [
+    tokenAddress, amountToken, minToken, minNative, account, deadline
+  ]);
+  let transaction: any;
+  try {
+    await nativeMethod.staticCall(tokenAddress, amountToken, minToken, minNative, account, deadline, { value: amountNative });
+    transaction = await nativeMethod(tokenAddress, amountToken, minToken, minNative, account, deadline, { value: amountNative });
+  } catch (cause) {
+    reportEthersFailure(key, router, "addLiquidityETH", nativeCalldata, amountNative, cause);
+    throw cause;
+  }  info(`${key} tx: ${transaction.hash}`);
   const receipt = await transaction.wait(networkConfig.deployment.confirmations);
   if (!receipt) throw new Error(`${key}: addLiquidityETH returned no receipt`);
   info(`${key} gas used: ${receipt.gasUsed}`);
@@ -213,17 +245,18 @@ async function seedTokenPool(
 
   const deadline = BigInt(Math.floor(Date.now() / 1000) + liquidityConfig.deadlineSeconds);
   info("TOK1/TOK2: calling Router.addLiquidity()");
-  const transaction = await router.addLiquidity(
-    tokenAddress,
-    otherAddress,
-    amountA,
-    amountB,
-    minA,
-    minB,
-    account,
-    deadline
-  );
-  info(`TOK1/TOK2 tx: ${transaction.hash}`);
+  const tokenMethod = (router as any).addLiquidity;
+  const tokenCalldata = router.interface.encodeFunctionData("addLiquidity", [
+    tokenAddress, otherAddress, amountA, amountB, minA, minB, account, deadline
+  ]);
+  let transaction: any;
+  try {
+    await tokenMethod.staticCall(tokenAddress, otherAddress, amountA, amountB, minA, minB, account, deadline);
+    transaction = await tokenMethod(tokenAddress, otherAddress, amountA, amountB, minA, minB, account, deadline);
+  } catch (cause) {
+    reportEthersFailure("TOK1/TOK2", router, "addLiquidity", tokenCalldata, 0n, cause);
+    throw cause;
+  }  info(`TOK1/TOK2 tx: ${transaction.hash}`);
   const receipt = await transaction.wait(networkConfig.deployment.confirmations);
   if (!receipt) throw new Error("TOK1/TOK2: addLiquidity returned no receipt");
   info(`TOK1/TOK2 gas used: ${receipt.gasUsed}`);
@@ -281,4 +314,5 @@ main().catch((cause: unknown) => {
   error(cause instanceof Error ? cause.message : String(cause));
   process.exitCode = 1;
 });
+
 

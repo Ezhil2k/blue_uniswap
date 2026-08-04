@@ -38,7 +38,7 @@ async function main(): Promise<void> {
   const factory: any = await ethers.getContractAt("UniswapV2Factory", factoryAddress, signer);
   const factoryPair = await factory.getPair(tokenA, tokenB);
   const [token0, token1] = tokenA.toLowerCase() < tokenB.toLowerCase() ? [tokenA, tokenB] : [tokenB, tokenA];
-  const salt = ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(["address", "address"], [token0, token1]));
+  const salt = ethers.solidityPackedKeccak256(["address", "address"], [token0, token1]);
   const initCodeHash = libraryInitCodeHash();
   const libraryPair = ethers.getCreate2Address(factoryAddress, salt, initCodeHash);
 
@@ -63,4 +63,5 @@ main().catch((cause) => {
   error(cause instanceof Error ? cause.message : String(cause));
   process.exitCode = 1;
 });
+
 

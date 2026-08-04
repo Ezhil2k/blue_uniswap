@@ -176,14 +176,24 @@ async function runSwap(definition: SwapDefinition, pair: PairContract, account: 
     const outputDelta = after.output - before.output;
     const inputDelta = before.input - after.input;
     const nativeDelta = after.native - before.native;
-    if (outputDelta < amountOutMin) throw new Error(`${definition.label}: minimum output validation failed`);
-    if (inputDelta < definition.amountIn) throw new Error(`${definition.label}: input balance did not decrease correctly`);
-    if (afterReserves.reserve0 === beforeReserves.reserve0 && afterReserves.reserve1 === beforeReserves.reserve1) {
-      throw new Error(`${definition.label}: reserves did not update`);
+    const actualReceived = definition.outputToken ? outputDelta : outputDelta + gas;
+    if (actualReceived < amountOutMin) throw new Error(definition.label + ": minimum output validation failed");
+    if (inputDelta < definition.amountIn) throw new Error(definition.label + ": input balance did not decrease correctly");
+    if (actualReceived <= 0n) throw new Error(definition.label + ": output balance did not increase correctly");
+    if (afterReserves.reserve0 === beforeReserves.reserve0 || afterReserves.reserve1 === beforeReserves.reserve1) {
+      throw new Error(definition.label + ": both pair reserves must change");
     }
-    info(`${definition.label}: gas used ${receipt.gasUsed}`);
-    info(`${definition.label}: amount out ${definition.formatOutput(outputDelta)}`);
-    info(`${definition.label}: native delta ${formatEther(nativeDelta)}; gas ${formatEther(gas)}`);
+    info(definition.label + ": balanceBefore input=" + before.input + " output=" + before.output);
+    info(definition.label + ": balanceAfter input=" + after.input + " output=" + after.output);
+    info(definition.label + ": reservesBefore " + beforeReserves.reserve0 + "/" + beforeReserves.reserve1);
+    info(definition.label + ": reservesAfter " + afterReserves.reserve0 + "/" + afterReserves.reserve1);
+    info(definition.label + ": quoted output " + definition.formatOutput(quoted));
+    info(definition.label + ": minimum output " + definition.formatOutput(amountOutMin));
+    info(definition.label + ": actual output " + definition.formatOutput(actualReceived));
+    info(definition.label + ": gasCost " + gas);
+    info(definition.label + ": gas used " + receipt.gasUsed);
+    info(definition.label + ": amount out " + definition.formatOutput(actualReceived));
+    info(definition.label + ": native delta " + formatEther(nativeDelta) + "; gas " + formatEther(gas));
     success(definition.label);
   } catch (cause) {
     error(`${definition.label} failed`);
@@ -264,4 +274,6 @@ main().catch((cause: unknown) => {
   error(revertReason(cause));
   process.exitCode = 1;
 });
+
+
 

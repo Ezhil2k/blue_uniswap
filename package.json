@@ -1,0 +1,32 @@
+{
+    "name":  "blue_uniswap",
+    "version":  "1.0.0",
+    "private":  true,
+    "description":  "Hardhat TypeScript project for deploying Uniswap V2 on a custom EVM blockchain.",
+    "scripts":  {
+                    "compile":  "hardhat compile",
+                    "clean":  "hardhat clean",
+                    "test":  "hardhat test",
+                    "node":  "hardhat node",
+                    "deploy":  "hardhat run scripts/deploy.ts --network custom",
+                    "verify":  "hardhat verify --network custom"
+                },
+    "devDependencies":  {
+                            "@nomicfoundation/hardhat-toolbox":  "^6.1.0",
+                            "@types/node":  "^22.10.2",
+                            "dotenv":  "latest",
+                            "hardhat":  "^2.27.0",
+                            "ts-node":  "10.9.2",
+                            "typescript":  "5.7.3"
+                        },
+    "dependencies":  {
+                         "@uniswap/lib":  "4.0.1-alpha",
+                         "ethers":  "latest"
+                     }
+}
+
+
+
+
+
+
